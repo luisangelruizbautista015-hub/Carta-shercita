@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuestro primer año juntos 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe4ec 0, #ffc1d9 35%, #f28ca5 70%, #3b3054 100%);
+      color: #222;
+      min-height: 100vh;
+    }
+
+    /* Layout general */
+    header {
+      text-align: center;
+      padding: 24px 16px 12px;
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .nav-meses {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 8px 12px 14px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-meses a {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: #fff;
+      font-size: 0.8rem;
+      text-decoration: none;
+      white-space: nowrap;
+      opacity: 0.9;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-meses a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    section.mes {
+      background: rgba(255,255,255,0.96);
+      border-radius: 22px;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.16);
+      padding: 20px 18px 22px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      section.mes {
+        padding: 26px 26px 26px;
+      }
+    }
+
+    .mes-badge {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: linear-gradient(135deg, #ff7aa2, #ffb3c6);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      box-shadow: 0 6px 16px rgba(255, 122, 162, 0.5);
+    }
+
+    .mes-title {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      color: #e63968;
+    }
+
+    .mes-sub {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: #666;
+    }
+
+    .mes-text {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .mes-text strong {
+      color: #e63968;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .media-row--2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .media-row--3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .media-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f3f3f3;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder {
+      font-size: 0.9rem;
+      color: #999;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* Slider Mes 1 */
+    /* Slider Mes 1 tipo teléfono */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* Marco del teléfono */
+.slider-phone {
+  position: relative;
+  width: 260px;           /* ancho “teléfono” */
+  max-width: 70vw;        /* para que en cel no se salga */
+  aspect-ratio: 9 / 16;   /* proporción vertical tipo pantalla */
+  border-radius: 28px;
+  padding: 10px;
+  background: #000;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Imágenes dentro del “teléfono” */
+.slider-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  border-radius: 22px;    /* esquinas redondeadas como pantalla */
+}
+
+.slider-phone img.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Botones sobre el teléfono */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.slider-btn.left {
+  left: 12px;
+}
+
+.slider-btn.right {
+  right: 12px;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Corazón que palpita (Mes 2) */
+    .heart-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .heart-img {
+      width: 140px;
+      max-width: 60%;
+      animation: heartbeat 1.4s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      20% { transform: scale(1.15); }
+      40% { transform: scale(0.95); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    /* “Destino que nos junta” (Mes 4): dos círculos que se acercan */
+    .destino-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+      gap: 40px;
+    }
+
+    .destino-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fff7fb 0, #ff7aa2 60%, #ff3b6b 100%);
+      box-shadow: 0 12px 22px rgba(230, 57, 104, 0.55);
+      position: relative;
+      animation: destinoMove 3s ease-in-out infinite;
+    }
+
+    .destino-circle:last-child {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes destinoMove {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-12px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Pequeño glow para partes importantes */
+    .glow {
+      background: linear-gradient(135deg, #fff5f9, #ffe9f2);
+      border-left: 4px solid #ff7aa2;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      margin-top: 6px;
+      color: #444;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 0.8rem;
+      color: #fdfdfd;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- REPRODUCTOR DE SPOTIFY -->
+<div style="max-width:900px;margin:0 auto;padding:10px;">
+  <iframe style="border-radius:12px"
+  src="https://open.spotify.com/embed/track/7D0RhFcb3CrfPuTJ0obrod?utm_source=generator"
+  width="100%" height="80" frameBorder="0" allowfullscreen=""
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+  loading="lazy"></iframe>
+</div>
+
+    <h1>Nuestro primer año juntos 💖</h1>
+    <p>Para mi novia, mi compañera y mi mejor amiga.</p>
+  </header>
+
+  <nav class="nav-meses">
+    <a href="#mes-1">Mes 1</a>
+    <a href="#mes-2">Mes 2</a>
+    <a href="#mes-3">Mes 3</a>
+    <a href="#mes-4">Mes 4</a>
+    <a href="#mes-5">Mes 5</a>
+    <a href="#mes-6">Mes 6</a>
+    <a href="#mes-7">Mes 7</a>
+    <a href="#mes-8">Mes 8</a>
+    <a href="#mes-9">Mes 9</a>
+    <a href="#mes-10">Mes 10</a>
+    <a href="#mes-11">Mes 11</a>
+    <a href="#mes-12">1 año</a>
+  </nav>
+
+  <main>
+    <!-- MES 1 -->
+    <section class="mes" id="mes-1">
+      <div class="mes-badge">Mes 1</div>
+      <h2 class="mes-title">El “sí” más bonito 💍</h2>
+      <p class="mes-sub">A pesar de todo, aceptaste ser mi novia.</p>
+      <p class="mes-text">
+        Aún recuerdo perfectamente ese momento en el que, a pesar de las circunstancias,
+        <strong>decidiste decir que sí</strong>. No fue un inicio perfecto, pero fue
+        nuestro, sincero y lleno de nervios bonitos. Ese día empezó algo que, sin saberlo,
+        se convertiría en una de las mejores etapas de mi vida.
+      </p>
+
+      <!-- SLIDER DE IMÁGENES -->
+           <!-- SLIDER DE IMÁGENES TIPO TELÉFONO -->
+      <div class="slider" data-slider>
+        <div class="slider-phone">
+          <!-- CAMBIA ESTAS RUTAS DE IMÁGENES POR LAS TUYAS -->
+          <img src="img/mes1-1.jpg" alt="Nosotros - momento del sí" class="active">
+          <img src="img/mes1-2.jpg" alt="Foto juntos mes 1">
+          <img src="img/mes1-3.jpg" alt="Recuerdo especial mes 1">
+
+          <button class="slider-btn left" data-prev>&lt;</button>
+          <button class="slider-btn right" data-next>&gt;</button>
+        </div>
+      </div>
+
+
+      <div class="glow">
+        Aunque el mundo fuera un caos, tú y yo decidimos intentarlo. Y ese intento se volvió amor.
+      </div>
+    </section>
+
+    <!-- MES 2 -->
+    <section class="mes" id="mes-2">
+      <div class="mes-badge">Mes 2</div>
+      <h2 class="mes-title">Empezamos a conectar de una forma increíble ✨</h2>
+      <p class="mes-sub">El famoso “aqua color” y todo lo que empezamos a sentir.</p>
+      <p class="mes-text">
+        En el segundo mes empezó a pasar algo mágico: <strong>conectábamos de una manera
+        increíble</strong>. Cada mensaje, cada mirada, cada broma interna iba creando
+        nuestro propio idioma. Y sí, el <strong>aqua color</strong> se volvió uno de esos
+        recuerdos que solo tú y yo entendemos.
+      </p>
+
+      <!-- CORAZÓN QUE PALPITA -->
+      <div class="heart-wrapper">
+        <!-- REEMPLAZA "img/corazon.png" POR TU IMAGEN DE CORAZÓN -->
+        <img src="img/corazon.png" alt="Corazón" class="heart-img">
+      </div>
+
+      <div class="glow">
+        Mi corazón empezó a latir distinto desde que te tengo a ti. 
+      </div>
+    </section>
+
+    <!-- MES 3 -->
+    <section class="mes" id="mes-3">
+      <div class="mes-badge">Mes 3</div>
+      <h2 class="mes-title">Nuestro primer San Valentín 💐</h2>
+      <p class="mes-sub">Febrero: tus primeras rosas como novios.</p>
+      <p class="mes-text">
+        Llegó febrero y con él, <strong>nuestro primer San Valentín</strong>. Tal vez no
+        pasamos todo el día juntos, pero el tiempo que estuvimos lo sentí perfecto.
+        Verte recibir tus primeras rosas como mi novia fue un momento que guardo
+        con muchísimo cariño.
+      </p>
+
+      <div class="media-row">
+        <div class="media-box">
+          <!-- PON AQUÍ LA FOTO DE SAN VALENTÍN -->
+          <img src="img/mes3-sanvalentin.jpg" alt="Primer San Valentín">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 4 -->
+    <section class="mes" id="mes-4">
+      <div class="mes-badge">Mes 4</div>
+      <h2 class="mes-title">Sexto semestre: un paso más juntos 🎓</h2>
+      <p class="mes-sub">El destino nos seguía juntando en el mismo camino.</p>
+      <p class="mes-text">
+        Pasamos a <strong>sexto semestre</strong>, un gran paso en nuestro nivel académico,
+        y al mismo tiempo, sentía que el destino nos juntaba cada vez más. Coincidíamos
+        en tiempos, en pasillos, en clases… como si la vida hiciera todo lo posible para
+        que estuviéramos cerca.
+      </p>
+
+      <!-- EFECTO “DESTINO QUE NOS JUNTA” -->
+      <div class="destino-wrapper">
+        <div class="destino-circle"></div>
+        <div class="destino-circle"></div>
+      </div>
+
+      <div class="glow">
+        No sé si fue casualidad o destino, pero amo que la escuela también haya sido parte de nuestra historia.
+      </div>
+    </section>
+
+    <!-- MES 5 -->
+    <section class="mes" id="mes-5">
+      <div class="mes-badge">Mes 5</div>
+      <h2 class="mes-title">Fotos de salida y nuestro proyecto juntos 📸</h2>
+      <p class="mes-sub">Clases con Miss Zuly y un proyecto que nos unió aún más.</p>
+      <p class="mes-text">
+        El tiempo pasó rapidísimo y de pronto ya estábamos tomándonos las
+        <strong>fotos de salida de la prepa</strong>. Aunque sabíamos que quedaba poco
+        tiempo ahí, lo disfrutamos al máximo, sobre todo en las clases de
+        <strong>Miss Zuly</strong>.
+      </p>
+      <p class="mes-text">
+        Y no solo eso: empezamos nuestro <strong>proyecto</strong>, ese que nos hizo
+        trabajar en equipo, combatir problemáticas y demostrar que juntos podíamos con todo.
+      </p>
+
+      <div class="media-row media-row--2">
+        <div class="media-box">
+          <!-- FOTO DE SALIDA PREPA / MISS ZULY -->
+          <img src="img/mes5-foto-salida.jpg" alt="Fotos de salida">
+        </div>
+        <div class="media-box">
+          <!-- FOTO DEL PROYECTO JUNTOS -->
+          <img src="img/mes5-proyecto.jpg" alt="Proyecto juntos">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 6 -->
+    <section class="mes" id="mes-6">
+      <div class="mes-badge">Mes 6</div>
+      <h2 class="mes-title">Mayo: salidas oficiales e inolvidables 🌅</h2>
+      <p class="mes-sub">Salimos oficialmente juntos.</p>
+      <p class="mes-text">
+        En mayo ya podíamos decir que <strong>salíamos oficialmente juntos</strong>.
+        Tuvimos salidas hermosas, momentos tranquilos y otros llenos de risas,
+        todos igual de especiales. Fueron días que se quedaron tatuados en mi memoria.
+      </p>
+
+      <!-- COLLAGE DE FOTOS -->
+      <div class="media-row media-row--3">
+        <div class="media-box">
+          <img src="img/mes6-1.jpg" alt="Salida 1">
+        </div>
+        <div class="media-box">
+          <img src="img/mes6-2.jpg" alt="Salida 2">
+        </div>
+        <div class="media-box">
+          <img src="img/mes6-3.jpg" alt="Salida 3">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 7 -->
+    <section class="mes" id="mes-7">
+      <div class="mes-badge">Mes 7</div>
+      <h2 class="mes-title">Junio: tu cumpleaños 🎂</h2>
+      <p class="mes-sub">No podía faltar a tu día especial.</p>
+      <p class="mes-text">
+        En junio fue tu cumpleaños y <strong>no podía faltar yo</strong>. Sentí muy bonito
+        estar en otro cumpleaños a tu lado, verte crecer, verte cumplir metas
+        y saber que, de alguna manera, formo parte de esa historia.
+      </p>
+
+      <div class="media-row">
+        <div class="media-box">
+          <!-- FOTO DE SU CUMPLE -->
+          <img src="img/mes7-cumple-ella.jpg" alt="Cumpleaños de ella">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 8 -->
+    <section class="mes" id="mes-8">
+      <div class="mes-badge">Mes 8</div>
+      <h2 class="mes-title">Julio: mi cumpleaños 🎉</h2>
+      <p class="mes-sub">Esta vez te tocó a ti estar conmigo.</p>
+      <p class="mes-text">
+        En julio fue mi turno: <strong>mi cumpleaños</strong>. Me hizo inmensamente feliz
+        saber que pudiste estar ahí. Verte llegar y compartir ese día conmigo fue
+        el mejor regalo que pude tener.
+      </p>
+
+      <div class="media-row">
+        <div class="media-box">
+          <!-- FOTO DE TU CUMPLE -->
+          <img src="img/mes8-cumple-mio.jpg" alt="Cumpleaños mío">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 9 -->
+    <section class="mes" id="mes-9">
+      <div class="mes-badge">Mes 9</div>
+      <h2 class="mes-title">Entre dificultades, brochetas y tu carrera 🎡🏃‍♀️</h2>
+      <p class="mes-sub">Siempre uno para el otro.</p>
+      <p class="mes-text">
+        Aunque tuvimos dificultades, <strong>siempre estuvimos uno para el otro</strong>,
+        sin olvidar que nos amamos. ¿Te acuerdas cuando comimos
+        <strong>brochetas en la feria</strong>? Fue de lo mejor.
+      </p>
+      <p class="mes-text">
+        Y claro, tu <strong>increíble carrera</strong>: yo estaba nervioso de que te pasara algo,
+        pero al mismo tiempo estaba muy orgulloso de ti, de tu fuerza y de tu valentía.
+      </p>
+
+      <div class="media-row media-row--2">
+        <div class="media-box">
+          <!-- FOTO BROCHETAS -->
+          <img src="img/mes9-brochetas.jpg" alt="Brochetas en la feria">
+        </div>
+        <div class="media-box">
+          <!-- FOTO CARRERA -->
+          <img src="img/mes9-carrera.jpg" alt="Carrera de ella">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 10 -->
+    <section class="mes" id="mes-10">
+      <div class="mes-badge">Mes 10</div>
+      <h2 class="mes-title">Walmart, juegos y Spiderman 🕹🕷</h2>
+      <p class="mes-sub">De las cosas más simples, nacen recuerdos enormes.</p>
+      <p class="mes-text">
+        El tiempo se pasó rapidísimo y llegamos al décimo mes. Y sí amor, ¿sabes qué es eso?
+        <strong>Lo mejor que me pudo haber pasado</strong>.
+      </p>
+      <p class="mes-text">
+        Cuando fuimos a <strong>Walmart a los juegos</strong>, o cuando saliste
+        a la <strong>rodada de disfraces</strong>… te veías increíble de Spiderman. 
+        Son recuerdos que me hacen sonreír cada vez que los pienso.
+      </p>
+
+      <div class="media-row media-row--2">
+        <div class="media-box">
+          <!-- FOTO WALMART/JUEGOS -->
+          <img src="img/mes10-walmart.jpg" alt="Juegos en Walmart">
+        </div>
+        <div class="media-box">
+          <!-- FOTO SPIDERMAN -->
+          <img src="img/mes10-spiderman.jpg" alt="Rodada de disfraces Spiderman">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 11 -->
+    <section class="mes" id="mes-11">
+      <div class="mes-badge">Mes 11</div>
+      <h2 class="mes-title">A este punto, amo ser tu novio 💞</h2>
+      <p class="mes-sub">Dificultades, pero siempre contigo.</p>
+      <p class="mes-text">
+        Amor, a este punto me siento <strong>increíblemente afortunado de ser tu novio</strong>.
+        Hemos pasado por momentos difíciles, discusiones, cambios y retos, pero algo
+        nunca ha cambiado: <strong>lo mucho que te amo</strong>.
+      </p>
+      <p class="mes-text">
+        Quiero que sepas que esto no lo cambiaría por nada del mundo. 
+      </p>
+
+      <!-- COLLAGE DE FOTOS -->
+      <div class="media-row media-row--3">
+        <div class="media-box">
+          <img src="img/mes11-1.jpg" alt="Foto 1">
+        </div>
+        <div class="media-box">
+          <img src="img/mes11-2.jpg" alt="Foto 2">
+        </div>
+        <div class="media-box">
+          <img src="img/mes11-3.jpg" alt="Foto 3">
+        </div>
+      </div>
+    </section>
+
+    <!-- MES 12 / 1 AÑO -->
+    <section class="mes" id="mes-12">
+      <div class="mes-badge">1 año</div>
+      <h2 class="mes-title">Nuestro primer año juntos 🎊</h2>
+      <p class="mes-sub">Gracias por ser una novia increíble.</p>
+      <p class="mes-text">
+        Amor, a este punto solo puedo <strong>agradecerte</strong> por ser una novia
+        increíble, por estar a mi lado a pesar de las circunstancias, por no soltarme
+        incluso cuando las cosas se ponen difíciles.
+      </p>
+      <p class="mes-text">
+        Quiero recalcarte algo desde el corazón: <strong>nunca te fallaré</strong>.
+        Quiero seguir construyendo todo contigo, paso a paso, mes a mes, año tras año.
+      </p>
+
+      <div class="media-row media-row--2">
+        <div class="media-box">
+          <!-- FOTO ESPECIAL 1 AÑO -->
+          <img src="img/mes12-1.jpg" alt="Foto especial 1 año">
+        </div>
+        <div class="media-box">
+          <!-- OTRA FOTO O COLLAGE -->
+          <img src="img/mes12-2.jpg" alt="Foto especial 1 año 2">
+        </div>
+      </div>
+
+      <div class="glow">
+        Gracias por este primer año, amor. Que vengan muchos más a tu lado. 💗
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con mucho amor para ti. ❤️
+  </footer>
+
+  <script>
+    // Slider simple para el Mes 1
+    document.querySelectorAll('[data-slider]').forEach(slider => {
+      const images = slider.querySelectorAll('img');
+      const prevBtn = slider.querySelector('[data-prev]');
+      const nextBtn = slider.querySelector('[data-next]');
+      let index = 0;
+
+      function showImage(i) {
+        images.forEach((img, idx) => {
+          img.classList.toggle('active', idx === i);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => {
+        index = (index - 1 + images.length) % images.length;
+        showImage(index);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        index = (index + 1) % images.length;
+        showImage(index);
+      });
+    });
+  </script>
+</body>
+</html>
